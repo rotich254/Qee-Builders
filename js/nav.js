@@ -19,7 +19,6 @@
         <a href="index.html"   class="nav-link" data-page="index.html">Home</a>
         <a href="about.html"   class="nav-link" data-page="about.html">About</a>
         <a href="service.html" class="nav-link" data-page="service.html">Services</a>
-        <a href="team.html"    class="nav-link" data-page="team.html">Team</a>
         <a href="contact.html" class="nav-link" data-page="contact.html">Contact</a>
         <a href="contact.html" class="nav-cta">Get a Quote</a>
       </nav>
@@ -55,7 +54,6 @@
       <div class="footer-col">
         <h4>Company</h4>
         <a href="about.html">About Us</a>
-        <a href="team.html">Our Team</a>
         <a href="service.html">Our Services</a>
         <a href="contact.html">Contact</a>
       </div>

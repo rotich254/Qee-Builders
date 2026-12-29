@@ -70,41 +70,7 @@ document.addEventListener('DOMContentLoaded', () => {
     counters.forEach(c => io.observe(c));
   }
 
-  /* ── 4. Testimonials slider ─────────────────────── */
-  const tSlides = qsa('.testimonial-slide');
-  const tDots   = qsa('.t-dot');
-  const tPrev   = qs('.t-prev');
-  const tNext   = qs('.t-next');
-  if (tSlides.length) {
-    let tCur = 0, tTimer;
-    function tShow(idx) {
-      tSlides[tCur].classList.remove('active');
-      tDots[tCur] && tDots[tCur].classList.remove('active');
-      tCur = (idx + tSlides.length) % tSlides.length;
-      tSlides[tCur].classList.add('active');
-      tDots[tCur] && tDots[tCur].classList.add('active');
-    }
-    function tStart() { tTimer = setInterval(() => tShow(tCur + 1), 5500); }
-    function tStop()  { clearInterval(tTimer); }
-
-    tPrev && tPrev.addEventListener('click', () => { tStop(); tShow(tCur - 1); tStart(); });
-    tNext && tNext.addEventListener('click', () => { tStop(); tShow(tCur + 1); tStart(); });
-    tDots.forEach((d, i) => d.addEventListener('click', () => { tStop(); tShow(i); tStart(); }));
-
-    // Touch swipe
-    const track = qs('#testimonials-track');
-    if (track) {
-      let sx = 0;
-      track.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
-      track.addEventListener('touchend',   e => {
-        const diff = sx - e.changedTouches[0].clientX;
-        if (Math.abs(diff) > 40) { tStop(); diff > 0 ? tShow(tCur + 1) : tShow(tCur - 1); tStart(); }
-      }, { passive: true });
-    }
-    tStart();
-  }
-
-  /* ── 5. Contact form (client-side feedback only) ── */
+  /* ── 4. Contact form (client-side feedback only) ── */
   const form = qs('#contact-form');
   if (form) {
     const feedback = qs('#form-feedback');
